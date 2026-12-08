@@ -1,0 +1,61 @@
+{
+  "skill_name": "sat-tutor",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "@sat-tutor 帮我讲这道语法题，我选了 A 但错了：\nIn 2014, ______ became known across the tech industry for leading a dramatic turnaround in the semiconductor company's fortunes.\nA) the chief executive officer of Advanced Micro Devices Lisa Su\nB) the chief executive officer of Advanced Micro Devices, Lisa Su,\nC) the chief executive officer of Advanced Micro Devices, Lisa Su\nD) the chief executive officer, of Advanced Micro Devices Lisa Su,",
+      "expected_output": "Applies the Uniqueness Test (rather than a false 'the = no comma' rule): 'the chief executive officer of Advanced Micro Devices' uniquely identifies one person in 2014, so Lisa Su is a non-restrictive appositive requiring symmetric double commas (Option B). Directly explains why Student's pick A fails.",
+      "files": [],
+      "expectations": [
+        "Identifies Option B as correct using the Uniqueness / Restrictiveness test",
+        "Directly explains why Option A (no commas) is wrong because CEO of AMD in 2014 uniquely refers to one individual",
+        "Does NOT falsely claim that 'the + title + Name' never takes commas",
+        "Includes explicit SVO/punctuation verification and 1 lightweight mastery check at the end"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "@sat-tutor 这道题为什么 C 里的 `, and` 是对的？我以为两者并列绝对不能用 `, and` 就选了 D！\nField biologists in Yellowstone closely monitored gray ______ to compare how pack hunting versus solitary foraging affected winter survival rates.\nA) wolves, which typically hunt in coordinated family packs; and coyotes\nB) wolves which typically hunt in coordinated family packs, and coyotes,\nC) wolves, which typically hunt in coordinated family packs, and coyotes\nD) wolves, which typically hunt in coordinated family packs and coyotes",
+      "expected_output": "Validates C by running the parenthetical strip test: the comma before 'and' is the closing comma of the non-restrictive relative clause ', which typically hunt in coordinated family packs,', leaving a valid 2-item compound object 'gray wolves and coyotes'. Explains why D merges coyotes into the relative clause.",
+      "files": [],
+      "expectations": [
+        "Confirms Option C is correct",
+        "Explains clearly that the comma before 'and' closes the symmetric non-restrictive ', which...,' clause rather than splitting a 2-item list",
+        "Explains why Student's pick D fails (missing closing comma traps 'and coyotes' inside the which-clause)",
+        "Uses plain Chinese SAT grammar terms without internal course jargon"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "@sat-tutor 我选了 A，为什么不对？\nBorn in Corsica in 1769, ______ reshaped European legal systems for decades to come.\nA) Napoleon Bonaparte's civil code\nB) the civil code introduced by Napoleon Bonaparte\nC) Napoleon Bonaparte enacted a civil code that\nD) Europe's legal reforms under Napoleon Bonaparte",
+      "expected_output": "Flags the #1 Dangling Modifier Possessive Trap: in Option A, the grammatical subject is 'civil code' (not Napoleon Bonaparte), which could not be born in Corsica. Selects Option C where Napoleon Bonaparte is the grammatical subject.",
+      "files": [],
+      "expectations": [
+        "Selects Option C as correct",
+        "Explicitly calls out the possessive trap in Option A ('Napoleon Bonaparte's civil code' has head noun 'civil code', not a person)",
+        "Ends with 1 concise verification question"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "@sat-tutor 这道诗歌主旨题怎么做？\nThe following text is from Emily Dickinson's poem:\n\"Hope\" is the thing with feathers -\nThat perches in the soul -\nAnd sings the tune without the words -\nAnd never stops - at all -\nAnd sweetest - in the Gale - is heard -\nAnd sore must be the storm -\nThat could abash the little Bird\nThat kept so many warm -\nWhich choice best states the main idea of the text?\nA) Birds struggle to sing melodiously during severe coastal windstorms.\nB) Human hope is a resilient inner force that persists even through severe hardship.\nC) Musical melodies without lyrics are more emotionally moving than written poetry.\nD) Nature's storms eventually overwhelm fragile creatures seeking warmth.",
+      "expected_output": "Uses the Reading/Poetry template: maps extended metaphor (feathered Bird = Hope, Gale/storm = hardship), tracks positive resilient polarity ('never stops', 'sweetest in the Gale'), eliminates literal bird/weather trap A and opposite polarity D, and selects B.",
+      "files": [],
+      "expectations": [
+        "Applies the Reading/Poetry output template with line/clause bilingual guidance",
+        "Maps the extended metaphor (Bird = Hope, Gale/storm = adversity) rather than literal ornithology",
+        "Eliminates Option A as a literal-imagery trap and selects Option B"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "@sat-tutor 今天刷了刚才这 3 道语法和 1 道诗歌题（错在同位语唯一性逗号、插入语闭合 `, and` 和所有格悬垂修饰），帮我先『导错题表』再『存档』。",
+      "expected_output": "Outputs a clean Markdown mistake review table followed by a valid fenced YAML block with # === SAT-TUTOR CHECKPOINT === header, schema_version 3, and double-quoted strings.",
+      "files": [],
+      "expectations": [
+        "Outputs a Markdown mistake table with columns covering question, topic, student pick, error cause, mnemonic, and status",
+        "Emits a valid YAML block bounded by # === SAT-TUTOR CHECKPOINT === with schema_version: 3"
+      ]
+    }
+  ]
+}
